@@ -1,35 +1,166 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171923"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Prompt Studio">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171923">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prompt Studio">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>Prompt Studio Offline</title>
 <style>
-:root{color-scheme:dark;--bg:#10121a;--panel:#1b1e2a;--panel2:#242838;--line:#34394d;--txt:#f4f5fb;--muted:#aeb4c7;--accent:#a7c7ff;--good:#9fe0bd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button,input,textarea{font:inherit}button{border:0;border-radius:12px;padding:12px 15px;background:var(--panel2);color:var(--txt);font-weight:650;cursor:pointer}button.primary{background:var(--accent);color:#101827}button.danger{color:#ffb4b4}button:disabled{opacity:.45}.wrap{max-width:760px;margin:auto;padding:16px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}.brand{font-size:22px;font-weight:800}.sub{color:var(--muted);font-size:13px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.tabs button{padding:14px}.tabs button.active{background:var(--accent);color:#101827}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}.card h2{font-size:17px;margin:0 0 10px}.card h3{font-size:15px;margin:0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.grow{flex:1;min-width:0}.muted{color:var(--muted)}textarea,input[type=text]{width:100%;background:#111520;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}textarea{min-height:180px;resize:vertical}input[type=text]{margin:7px 0}.default{min-height:220px;font-size:13px;color:#d8dced}.option{border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0;background:#171b27}.option.selected{border-color:var(--accent)}.optiontop{display:flex;align-items:center;gap:9px}.optiontop input[type=checkbox]{width:20px;height:20px;accent-color:#a7c7ff}.optiontop strong{flex:1}.option p{margin:5px 0;color:var(--muted);font-size:13px}.thumbs{display:flex;gap:7px;overflow:auto;margin:8px 0}.thumbs img{width:70px;height:70px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.status{padding:10px 12px;border-radius:10px;background:#202a2b;color:var(--good);font-size:13px;margin:10px 0}.footer{color:var(--muted);font-size:12px;text-align:center;padding:20px 8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}.label{font-size:13px;color:var(--muted);display:block;margin-top:10px}.sectionTitle{display:flex;justify-content:space-between;align-items:center;gap:10px}.file{display:none}.settings details{padding:4px 0}.settings summary{font-weight:700;cursor:pointer}.hint{font-size:13px;color:var(--muted);line-height:1.55}.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#263a34;color:var(--good)}
-</style></head><body><main class="wrap">
-<header class="head"><div><div class="brand">Prompt Studio</div><div class="sub">Thư viện prompt cá nhân · Offline · Không API</div></div><span class="badge" id="net">Đang kiểm tra…</span></header>
-<nav class="tabs"><button id="tabImage" class="active" type="button">✨ TẠO ẢNH</button><button id="tabVideo" type="button">🎬 TẠO VIDEO</button></nav>
-<div id="app"></div>
-<section class="card settings"><details><summary>⚙️ Dữ liệu & sao lưu</summary><p class="hint">Dữ liệu và ảnh tham chiếu được lưu trên iPhone. Hãy xuất bản sao lưu định kỳ, nhất là trước khi đổi máy hoặc xóa dữ liệu trình duyệt.</p><div class="actions"><button id="exportBtn" class="primary">Xuất bản sao lưu JSON</button><button id="importBtn">Nhập bản sao lưu</button><input id="importFile" class="file" type="file" accept=".json,application/json"></div><p class="hint">Để cài như ứng dụng: mở trang này bằng Safari → nút Chia sẻ → Thêm vào MH chính. Cần mở online một lần để tải ứng dụng và bộ nhớ đệm; sau đó có thể dùng offline.</p></details></section>
-<div id="notice" aria-live="polite"></div><footer class="footer">Prompt Studio · Dữ liệu lưu cục bộ trên thiết bị của bạn</footer></main>
+:root{--bg:#f4f5f8;--panel:#fff;--ink:#171923;--muted:#687080;--line:#e3e6ed;--accent:#5b55d9;--soft:#efefff;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:36px}
+header{background:#171923;color:#fff;padding:22px 18px 18px;position:sticky;top:0;z-index:5}header h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#c8cad3;font-size:13px}
+main{max-width:850px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;margin:2px 0 14px}.tab{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 8px;font-weight:700;color:var(--muted)}.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #10182808}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:14px;margin:0 0 7px}.muted,.hint{color:var(--muted);font-size:12px;line-height:1.5}.hint{margin:6px 0 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}button,.filebtn{border:0;border-radius:10px;padding:11px 13px;font-weight:650;font-size:13px;background:var(--soft);color:#37318e;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#f0f1f5;color:#303544}.danger{background:#fff0ef;color:var(--danger)}button:disabled{opacity:.5}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:13px/1.5 inherit;color:var(--ink);background:#fff}textarea{min-height:155px;resize:vertical}input[type=text]{margin:5px 0 10px}
+.option-list{display:grid;grid-template-columns:1fr;gap:9px}.option{border:1px solid var(--line);border-radius:12px;padding:11px;display:grid;grid-template-columns:22px 1fr;gap:9px}.option input{margin:3px 0 0;accent-color:var(--accent);width:18px;height:18px}.option strong{display:block;font-size:14px}.option .desc{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}.option .meta{font-size:11px;color:#777;margin-top:5px}
+.opt-actions{display:flex;gap:6px;margin-top:8px}.opt-actions button{padding:6px 9px;font-size:11px}
+.group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.group-head h2{margin:0}
+.preview{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.thumb{width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.hidden{display:none!important}.backup-row{display:flex;gap:8px;flex-wrap:wrap}.backup-row button,.backup-row label{flex:1;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 18px}
+#editor{position:fixed;inset:0;background:#0008;z-index:10;display:none;align-items:flex-end;justify-content:center}#editor.show{display:flex}.sheet{background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:700px;max-height:92vh;overflow:auto;padding:18px 16px calc(22px + env(safe-area-inset-bottom))}.sheet label{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}.sheet textarea{min-height:110px}.sheet input[type=file]{width:100%;font-size:12px;margin:7px 0}.imgrow{display:flex;gap:8px;flex-wrap:wrap}.imgitem{position:relative}.imgitem img{width:65px;height:65px;object-fit:cover;border-radius:8px}.imgitem button{position:absolute;right:-5px;top:-5px;padding:3px 6px;border-radius:20px;background:#222;color:#fff}
+.status{font-size:12px;color:var(--muted);margin-top:7px}
+@media(min-width:650px){.option-list{grid-template-columns:1fr 1fr}#editor{align-items:center}.sheet{border-radius:18px}}
+</style>
+</head>
+<body>
+<header><h1>Prompt Studio Offline</h1><p>Soạn prompt · Lưu trên thiết bị · Không gọi API AI</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" id="tab-image" onclick="switchMode('image')">🎨 Tạo ảnh</button>
+<button class="tab" id="tab-video" onclick="switchMode('video')">🎬 Tạo video</button>
+</div>
+<section class="panel">
+<h2 id="modeTitle">Tạo ảnh</h2>
+<div class="muted">Chọn một hoặc nhiều tùy chọn. Nội dung prompt sẽ tự ghép vào prompt mặc định.</div>
+</section>
+<section class="panel">
+<div class="group-head"><h2>1. Tùy chọn bổ sung</h2><button class="primary" onclick="newOption()">＋ Thêm option</button></div>
+<div id="options" class="option-list"></div>
+<p class="hint">Mỗi option có prompt tiếng Anh riêng và có thể đính kèm nhiều ảnh tham chiếu. Ảnh được lưu cục bộ trên thiết bị.</p>
+</section>
+<section class="panel">
+<h2>2. Prompt hoàn chỉnh</h2>
+<textarea id="resultPrompt" spellcheck="false"></textarea>
+<div class="actions">
+<button class="primary" onclick="copyPrompt()">Sao chép prompt</button>
+<button class="secondary" onclick="resetPrompt()">Ghép lại từ lựa chọn</button>
+</div>
+<p class="hint">Bạn có thể sửa trực tiếp nội dung trong khung trước khi sao chép.</p>
+</section>
+<section class="panel">
+<h2>3. Sao lưu dữ liệu</h2>
+<p class="muted">Xuất toàn bộ option, prompt và ảnh tham chiếu thành một file JSON để cất giữ hoặc chuyển sang thiết bị khác.</p>
+<div class="backup-row">
+<button class="secondary" onclick="exportBackup()">Xuất backup JSON</button>
+<label class="filebtn">Nhập backup JSON<input id="importFile" type="file" accept="application/json,.json" hidden onchange="importBackup(event)"></label>
+</div>
+<div class="status" id="status">Dữ liệu được tự lưu trên thiết bị này.</div>
+</section>
+</main>
+<footer>Prompt Studio Offline · Dữ liệu lưu trên thiết bị · Không gửi dữ liệu lên máy chủ</footer>
+
+<div id="editor">
+<div class="sheet">
+<div class="group-head"><h2 id="editorTitle">Thêm option</h2><button class="secondary" onclick="closeEditor()">Đóng</button></div>
+<label>Tên option</label><input id="optName" type="text" placeholder="Ví dụ: Ánh sáng hoàng hôn">
+<label>Mô tả tiếng Việt</label><textarea id="optDesc" placeholder="Mô tả ngắn để bạn dễ chọn"></textarea>
+<label>Prompt tiếng Anh được thêm vào</label><textarea id="optPrompt" placeholder="Write the additional prompt instruction in English..."></textarea>
+<label>Ảnh tham chiếu (có thể chọn nhiều ảnh)</label><input id="optImages" type="file" accept="image/*" multiple>
+<div class="imgrow" id="existingImages"></div>
+<p class="hint">Ảnh đính kèm được lưu trong app để bạn xem và quản lý. Khi dùng Gemini/Muse, bạn vẫn cần tự tải ảnh lên công cụ đó.</p>
+<div class="actions"><button class="primary" onclick="saveOption()">Lưu option</button><button class="danger" id="deleteOption" onclick="deleteOption()">Xóa option</button></div>
+</div>
+</div>
 <script>
-const DEFAULTS={image:`Create a highly realistic fashion photograph using the supplied reference images.\n\nREFERENCE 1 — CLOTHING:\nReproduce the exact outfit shown in the clothing reference. Preserve every garment, color, pattern, cut, neckline, sleeves, length, fit and visible detail. Do not add or remove clothing or accessories.\n\nREFERENCE 2 — CHARACTER IDENTITY:\nUse the character reference as the exact identity source. Preserve the same recognizable face, face shape, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle and hair color. Do not redesign, beautify, or replace the face. Keep natural facial proportions.\n\nREFERENCE 3 — BACKGROUND:\nUse the supplied background reference as the scene and environment. Preserve its main layout, visual character, and lighting direction. Do not invent a different location.\n\nCreate one natural, photorealistic full-body fashion image. The person should wear the referenced outfit naturally, with believable body proportions and realistic fabric folds. Keep the face clear and recognizable. Natural skin texture with subtle pores and normal tonal variation; no plastic, waxy, airbrushed skin or exaggerated eyes. Realistic hair strands, natural lighting, soft shadows, balanced exposure and true-to-life colors. A simple relaxed standing pose, camera at a natural eye-level perspective. No text, logos, watermark, collage, extra people or artificial beauty effects.`,video:`IMAGE-TO-VIDEO — NATURAL REAL-LIFE FASHION CLIP\n\nUse the uploaded final image as the primary and exact visual reference.\nPreserve the same person's identity, face, hairstyle, skin tone, body proportions, outfit, clothing details and background throughout the entire clip. Do not redesign or reinterpret anything in the image.\n\nCreate a natural live-action fashion clip, vertical 9:16, 5–8 seconds.\nACTION:\nStand naturally, make a subtle weight shift, and keep a relaxed expression.\n\nKeep the movement subtle, smooth and physically believable. Natural balance, timing, posture and facial expression. Keep the face visible and the outfit easy to see.\n\nCAMERA:\nA steady ordinary fashion-video shot with natural perspective. No dramatic zoom, orbit, fast camera movement, slow-motion effect, artificial glow or heavy beauty retouching.\n\nREALISM:\nReal human hyper-realistic skin texture, visible pores and fine lines, natural skin imperfections, unretouched, raw candid photography, no airbrushing, no filter\n, natural eyes, authentic hair and fabric movement, believable everyday lighting and soft realistic shadows. Avoid plastic skin, waxy skin, excessive smoothing, robotic movement, face changes, outfit morphing, flicker, distorted hands or limbs, text, logos and watermarks.\n\nTOP PRIORITY:\nKeep the exact person and exact outfit from the uploaded final image. Only animate the requested small action.`};
-const DB='prompt-studio-offline-db',STORE='state';let state={image:[],video:[]},mode='image';
-function dbOpen(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function load(){try{let d=await dbOpen();state=await new Promise((res,rej)=>{let r=d.transaction(STORE).objectStore(STORE).get('all');r.onsuccess=()=>res(r.result||{image:[],video:[]});r.onerror=()=>rej(r.error)});d.close()}catch(e){notify('Không đọc được dữ liệu lưu trên thiết bị.');}}
-async function save(){let d=await dbOpen();await new Promise((res,rej)=>{let t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(state,'all');t.oncomplete=res;t.onerror=()=>rej(t.error)});d.close()}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function notify(s){let n=document.getElementById('notice');n.className='status';n.textContent=s;setTimeout(()=>{n.textContent='';n.className=''},3500)}
-function compose(){let chosen=state[mode].filter(x=>x.selected&&x.prompt.trim()).map(x=>x.prompt.trim());return DEFAULTS[mode]+(chosen.length?'\n\nADDITIONAL INSTRUCTIONS — SELECTED OPTIONS\n\n'+chosen.join('\n\n'):'')}
-function render(){document.getElementById('tabImage').classList.toggle('active',mode==='image');document.getElementById('tabVideo').classList.toggle('active',mode==='video');let list=state[mode];document.getElementById('app').innerHTML=`<section class="card"><h2>Prompt mặc định — ${mode==='image'?'Tạo ảnh':'Tạo video'}</h2><textarea class="default" id="defaultPrompt" readonly>${esc(DEFAULTS[mode])}</textarea><div class="actions"><button class="primary" id="copyDefault">Sao chép prompt mặc định</button></div><p class="small">Prompt gốc được giữ nguyên, không bị thay đổi khi bạn thêm lựa chọn.</p></section>
-<section class="card"><div class="sectionTitle"><div><h2>Tùy chỉnh prompt</h2><div class="small">Chọn các lựa chọn để ghép thêm vào prompt gốc.</div></div><button id="addOption" class="primary">＋ Thêm</button></div><div id="options">${list.length?list.map((o,i)=>`<article class="option ${o.selected?'selected':''}"><div class="optiontop"><input type="checkbox" data-select="${i}" ${o.selected?'checked':''}><strong>${esc(o.name||'Lựa chọn chưa đặt tên')}</strong><button data-edit="${i}">Sửa</button><button class="danger" data-del="${i}">Xóa</button></div>${o.description?`<p>${esc(o.description)}</p>`:''}<p>${esc(o.prompt||'Chưa có prompt tiếng Anh')}</p>${o.images?.length?`<div class="thumbs">${o.images.map(src=>`<img src="${src}" alt="Ảnh tham chiếu">`).join('')}</div>`:''}</article>`).join(''):'<p class="hint">Chưa có lựa chọn nào. Bấm “Thêm” để tạo lựa chọn đầu tiên.</p>'}</div></section>
-<section class="card"><h2>Prompt hoàn chỉnh</h2><p class="small">Bạn có thể sửa nội dung bên dưới trước khi sao chép. Việc sửa ở đây không làm thay đổi prompt mặc định.</p><textarea id="resultPrompt"></textarea><div class="actions"><button class="primary" id="copyResult">Sao chép prompt hoàn chỉnh</button><button id="refreshResult">Ghép lại từ lựa chọn</button></div></section>`;
-document.getElementById('resultPrompt').value=compose();document.getElementById('copyDefault').onclick=()=>copy(DEFAULTS[mode]);document.getElementById('copyResult').onclick=()=>copy(document.getElementById('resultPrompt').value);document.getElementById('refreshResult').onclick=()=>{document.getElementById('resultPrompt').value=compose();notify('Đã ghép lại prompt từ các lựa chọn đang chọn.')};document.getElementById('addOption').onclick=()=>editOption(-1);document.querySelectorAll('[data-select]').forEach(el=>el.onchange=async()=>{list[+el.dataset.select].selected=el.checked;await save();render()});document.querySelectorAll('[data-edit]').forEach(el=>el.onclick=()=>editOption(+el.dataset.edit));document.querySelectorAll('[data-del]').forEach(el=>el.onclick=async()=>{if(confirm('Xóa lựa chọn này?')){list.splice(+el.dataset.del,1);await save();render()}})}
-async function editOption(idx){let old=idx<0?{name:'',description:'',prompt:'',images:[],selected:false}:state[mode][idx];let name=prompt('Tên lựa chọn:',old.name);if(name===null)return;let description=prompt('Mô tả tiếng Việt (có thể để trống):',old.description||'');if(description===null)return;let p=prompt('Prompt tiếng Anh:',old.prompt);if(p===null)return;let images=[...(old.images||[])];if(confirm('Bạn có muốn thêm ảnh tham chiếu cho lựa chọn này không?')){let input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=true;let files=await new Promise(resolve=>{input.onchange=()=>resolve([...input.files]);input.click()});for(let f of files){let data=await compressImage(f);images.push(data)}}let item={name,description,prompt:p,images,selected:old.selected};if(idx<0)state[mode].push(item);else state[mode][idx]=item;await save();render();notify('Đã lưu lựa chọn trên thiết bị.')}
-function compressImage(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};im.onerror=reject;im.src=r.result};r.onerror=reject;r.readAsDataURL(file)})}
-async function copy(s){try{await navigator.clipboard.writeText(s);notify('Đã sao chép vào bộ nhớ tạm.')}catch(e){let t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();notify(ok?'Đã sao chép vào bộ nhớ tạm.':'Không sao chép được. Hãy chọn và sao chép thủ công.')}}
-document.getElementById('tabImage').onclick=()=>{mode='image';render()};document.getElementById('tabVideo').onclick=()=>{mode='video';render()};document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='prompt-studio-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);notify('Đã tạo bản sao lưu JSON.')};document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let incoming=data.state||data;if(!Array.isArray(incoming.image)||!Array.isArray(incoming.video))throw Error('bad');if(confirm('Nhập bản sao lưu sẽ thay thế dữ liệu hiện tại. Bạn đã xuất bản sao lưu dữ liệu cũ chưa?')){state=incoming;await save();render();notify('Đã khôi phục dữ liệu.')}}catch(err){notify('File sao lưu không hợp lệ hoặc bị lỗi.')}e.target.value=''};
-window.addEventListener('online',net);window.addEventListener('offline',net);function net(){let e=document.getElementById('net');e.textContent=navigator.onLine?'Đã kết nối':'Đang offline';e.style.color=navigator.onLine?'var(--good)':'#ffd18c'}
-(async()=>{await load();render();net();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
-</script></body></html>
+const DEFAULTS = {
+ image: `Create a highly realistic fashion photograph using the supplied reference images.
+
+REFERENCE 1 — CLOTHING:
+Reproduce the exact outfit shown in the clothing reference. Preserve every garment, color, pattern, cut, neckline, sleeves, length, fit and visible detail. Do not add or remove clothing or accessories.
+
+REFERENCE 2 — CHARACTER IDENTITY:
+Use the character reference as the exact identity source. Preserve the same recognizable face, face shape, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle and hair color. Do not redesign, beautify, or replace the face. Keep natural facial proportions.
+
+REFERENCE 3 — BACKGROUND:
+Use the supplied background reference as the scene and environment. Preserve its main layout, visual character, and lighting direction. Do not invent a different location.
+
+Create one natural, photorealistic full-body fashion image. The person should wear the referenced outfit naturally, with believable body proportions and realistic fabric folds. Keep the face clear and recognizable. Natural skin texture with subtle pores and normal tonal variation; no plastic, waxy, airbrushed skin or exaggerated eyes. Realistic hair strands, natural lighting, soft shadows, balanced exposure and true-to-life colors. A simple relaxed standing pose, camera at a natural eye-level perspective. No text, logos, watermark, collage, extra people or artificial beauty effects.`,
+ video: `IMAGE-TO-VIDEO — NATURAL REAL-LIFE FASHION CLIP
+
+Use the uploaded final image as the primary and exact visual reference.
+Preserve the same person's identity, face, hairstyle, skin tone, body proportions, outfit, clothing details and background throughout the entire clip. Do not redesign or reinterpret anything in the image.
+
+Create a natural live-action fashion clip, vertical 9:16, 5–8 seconds.
+ACTION:
+Stand naturally, make a subtle weight shift, and keep a relaxed expression.
+
+Keep the movement subtle, smooth and physically believable. Natural balance, timing, posture and facial expression. Keep the face visible and the outfit easy to see.
+
+CAMERA:
+A steady ordinary fashion-video shot with natural perspective. No dramatic zoom, orbit, fast camera movement, slow-motion effect, artificial glow or heavy beauty retouching.
+
+REALISM:
+Real human hyper-realistic skin texture, visible pores and fine lines, natural skin imperfections, unretouched, raw candid photography, no airbrushing, no filter
+, natural eyes, authentic hair and fabric movement, believable everyday lighting and soft realistic shadows. Avoid plastic skin, waxy skin, excessive smoothing, robotic movement, face changes, outfit morphing, flicker, distorted hands or limbs, text, logos and watermarks.
+
+TOP PRIORITY:
+Keep the exact person and exact outfit from the uploaded final image. Only animate the requested small action.`
+};
+const starter = {
+ image: [
+  ["Góc chụp toàn thân","Hiển thị trọn vẹn cơ thể và trang phục, không cắt chân hoặc đầu.","Full-body framing, show the entire person from head to toe, with comfortable space around the subject."],
+  ["Góc chụp bán thân","Tập trung phần thân trên và chi tiết trang phục.","Medium shot from the waist up, keeping the face and upper outfit clearly visible."],
+  ["Góc chụp cận mặt","Tập trung gương mặt, giữ đúng nhận diện nhân vật.","Close-up portrait framing, preserve the exact facial identity and natural facial proportions."],
+  ["Tư thế tự nhiên","Tạo dáng đứng thoải mái, không cứng hoặc tạo dáng quá mức.","A relaxed, natural standing pose with realistic posture and subtle body asymmetry."],
+  ["Tư thế bước đi","Tạo dáng đang bước nhẹ như ảnh thời trang đời thường.","A natural mid-step walking pose, with believable balance and realistic fabric movement."],
+  ["Biểu cảm dịu dàng","Nét mặt nhẹ nhàng, tự nhiên, không cười quá mức.","A soft, calm and natural facial expression, with a subtle relaxed smile."],
+  ["Ánh sáng mềm","Ánh sáng dịu, da và trang phục rõ chi tiết.","Soft diffused natural light, gentle shadows, balanced exposure and accurate colors."],
+  ["Ánh sáng ngoài trời","Ánh sáng tự nhiên như chụp ngoài trời.","Natural outdoor daylight with realistic ambient light and soft environmental shadows."],
+  ["Phong cách ảnh đời thực","Ảnh giống máy ảnh chụp thật, không có cảm giác AI.","Authentic candid fashion photography, realistic camera rendering, natural imperfections and no synthetic AI appearance."],
+  ["Tăng độ chi tiết chất liệu","Làm rõ vải, đường may và nếp gấp trang phục.","Show fine fabric texture, stitching, seams and physically realistic clothing folds."]
+ ],
+ video: [
+  ["Bước đi nhẹ","Nhân vật bước một hoặc hai bước chậm tự nhiên.","The person takes one or two small, relaxed steps while maintaining natural balance."],
+  ["Xoay người nhẹ","Xoay nhẹ sang trái hoặc phải để thấy trang phục.","The person gently turns slightly to one side and returns, keeping the outfit consistent."],
+  ["Nhìn sang bên","Ánh mắt nhìn nhẹ sang bên rồi trở lại camera.","The person briefly glances to the side, then naturally looks back toward the camera."],
+  ["Mỉm cười nhẹ","Nụ cười nhỏ, tự nhiên, không thay đổi khuôn mặt.","A subtle, natural smile gradually appears without changing facial identity."],
+  ["Vuốt tóc tự nhiên","Một cử chỉ nhẹ với tóc, tránh che mặt.","The person makes one small, natural hair-adjusting gesture while keeping the face visible."],
+  ["Camera tiến nhẹ","Máy quay tiến gần rất nhẹ, không zoom mạnh.","A very subtle, smooth camera push-in with stable perspective and no distortion."],
+  ["Camera đứng yên","Giữ khung hình ổn định, không rung hoặc xoay.","Keep the camera completely steady with a natural fixed perspective."],
+  ["Vạt áo chuyển động","Vải chuyển động nhẹ theo cơ thể và gió tự nhiên.","Clothing fabric moves gently and realistically with the person's motion and a faint natural breeze."],
+  ["Chuyển trọng tâm","Nhân vật chuyển trọng tâm từ chân này sang chân kia.","The person makes a subtle, believable weight shift from one leg to the other."]
+ ]
+};
+let mode='image', data={image:[],video:[]}, editingId=null, draftImages=[];
+const $=id=>document.getElementById(id);
+const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+function dbOpen(){return new Promise((resolve,reject)=>{const r=indexedDB.open('PromptStudioDB',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function dbSet(k,v){const db=await dbOpen();return new Promise((res,rej)=>{let t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function dbGet(k){const db=await dbOpen();return new Promise((res,rej)=>{let t=db.transaction('kv','readonly'),r=t.objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function init(){try{let saved=await dbGet('options');if(saved)data=saved;else{data={image:starter.image.map(x=>({id:uid(),name:x[0],desc:x[1],prompt:x[2],images:[]})),video:starter.video.map(x=>({id:uid(),name:x[0],desc:x[1],prompt:x[2],images:[]}))};await persist()}render();compose();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});}catch(e){$('status').textContent='Không thể khởi tạo lưu trữ: '+e.message}}
+async function persist(){await dbSet('options',data);$('status').textContent='Đã tự lưu trên thiết bị này.'}
+function switchMode(m){mode=m;$('tab-image').classList.toggle('active',m==='image');$('tab-video').classList.toggle('active',m==='video');$('modeTitle').textContent=m==='image'?'Tạo ảnh':'Tạo video';render();compose()}
+function render(){let host=$('options');host.innerHTML='';data[mode].forEach(o=>{let el=document.createElement('div');el.className='option';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!o.selected;cb.onchange=()=>{o.selected=cb.checked;persist();compose()};let body=document.createElement('div');let title=document.createElement('strong');title.textContent=o.name;let desc=document.createElement('div');desc.className='desc';desc.textContent=o.desc||'';let meta=document.createElement('div');meta.className='meta';meta.textContent=(o.images?.length||0)+' ảnh tham chiếu';body.append(title,desc,meta);if(o.images?.length){let pv=document.createElement('div');pv.className='preview';o.images.slice(0,5).forEach(im=>{let img=document.createElement('img');img.className='thumb';img.src=im.data;pv.append(img)});body.append(pv)}let acts=document.createElement('div');acts.className='opt-actions';let edit=document.createElement('button');edit.textContent='Sửa';edit.onclick=()=>openEditor(o.id);acts.append(edit);body.append(acts);el.append(cb,body);host.append(el)})}
+function compose(){let bits=[DEFAULTS[mode],...data[mode].filter(x=>x.selected).map(x=>x.prompt).filter(Boolean)];$('resultPrompt').value=bits.join('\n\nADDITIONAL INSTRUCTIONS:\n');}
+function resetPrompt(){compose()}
+async function copyPrompt(){try{await navigator.clipboard.writeText($('resultPrompt').value);$('status').textContent='Đã sao chép prompt.'}catch(e){$('resultPrompt').select();document.execCommand('copy');$('status').textContent='Đã sao chép prompt.'}}
+function newOption(){openEditor(null)}
+function openEditor(id){editingId=id;let o=id?data[mode].find(x=>x.id===id):null;draftImages=o?(o.images||[]).map(x=>({...x})):[];$('editorTitle').textContent=o?'Sửa option':'Thêm option';$('optName').value=o?.name||'';$('optDesc').value=o?.desc||'';$('optPrompt').value=o?.prompt||'';$('optImages').value='';$('deleteOption').classList.toggle('hidden',!o);renderDraftImages();$('editor').classList.add('show')}
+function closeEditor(){$('editor').classList.remove('show')}
+function renderDraftImages(){let host=$('existingImages');host.innerHTML='';draftImages.forEach((im,i)=>{let wrap=document.createElement('div');wrap.className='imgitem';let img=document.createElement('img');img.src=im.data;let b=document.createElement('button');b.textContent='×';b.onclick=()=>{draftImages.splice(i,1);renderDraftImages()};wrap.append(img,b);host.append(wrap)})}
+$('optImages').addEventListener('change',async e=>{for(const f of [...e.target.files]){if(!f.type.startsWith('image/'))continue;let dataUrl=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});draftImages.push({name:f.name,data:dataUrl})}renderDraftImages();e.target.value=''});
+async function saveOption(){let name=$('optName').value.trim();if(!name){alert('Bạn hãy nhập tên option.');return}let obj={id:editingId||uid(),name,desc:$('optDesc').value.trim(),prompt:$('optPrompt').value.trim(),images:draftImages,selected:editingId?(data[mode].find(x=>x.id===editingId)?.selected||false):false};let idx=data[mode].findIndex(x=>x.id===obj.id);if(idx>=0)data[mode][idx]=obj;else data[mode].push(obj);await persist();closeEditor();render();compose()}
+async function deleteOption(){if(!editingId)return;if(!confirm('Xóa option này?'))return;data[mode]=data[mode].filter(x=>x.id!==editingId);await persist();closeEditor();render();compose()}
+function exportBackup(){let payload={app:'Prompt Studio Offline',version:2,exportedAt:new Date().toISOString(),options:data};let blob=new Blob([JSON.stringify(payload)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='prompt-studio-backup.json';a.click();URL.revokeObjectURL(a.href)}
+async function importBackup(e){let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!obj.options?.image||!obj.options?.video)throw Error('File backup không đúng định dạng');data=obj.options;await persist();render();compose();$('status').textContent='Đã nhập backup thành công.'}catch(err){alert('Không nhập được backup: '+err.message)}e.target.value=''}
+init();
+</script>
+</body></html>
